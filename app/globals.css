@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-accent-pale text-ink;
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  .section-label {
+    @apply mb-4 inline-block font-sans text-[11px] font-medium tracking-wideish text-accent;
+  }
+
+  .section-title {
+    @apply font-serif text-[1.625rem] font-medium leading-snug text-ink sm:text-3xl sm:leading-tight;
+  }
+
+  .section-desc {
+    @apply mt-5 text-[15px] leading-[2] text-ink-muted sm:text-base;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
