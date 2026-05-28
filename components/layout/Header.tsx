@@ -44,7 +44,11 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-xs tracking-wide text-ink transition-colors duration-300 hover:text-accent"
+              className={`text-xs tracking-wide transition-colors duration-300 ${
+                onHero
+                  ? "text-white/90 hover:text-white"
+                  : "text-ink-muted hover:text-accent"
+              }`}
             >
               {item.label}
             </a>
@@ -69,7 +73,9 @@ export function Header() {
             {[0, 1, 2].map((i) => (
               <span
                 key={i}
-                className={`absolute left-0 h-px w-full bg-ink transition-all duration-300 ${
+                className={`absolute left-0 h-px w-full transition-all duration-300 ${
+                  onHero && !menuOpen ? "bg-white" : "bg-ink"
+                } ${
                   menuOpen
                     ? i === 0
                       ? "top-1.5 rotate-45"
