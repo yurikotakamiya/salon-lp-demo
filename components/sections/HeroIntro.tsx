@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { siteImages } from "@/lib/site-images";
 
 const points = [
@@ -13,16 +13,20 @@ export function HeroIntro() {
   return (
     <section className="relative z-10 -mt-6 sm:-mt-10">
       <Container wide>
-        <div className="overflow-hidden rounded-sm bg-white shadow-card lg:grid lg:grid-cols-2">
-            <ImagePlaceholder
-              label="サロン内観"
-              aspect="video"
+        <div className="overflow-hidden rounded-sm bg-white shadow-card lg:grid lg:grid-cols-2 lg:items-stretch">
+          {/* 横長写真に合わせた比率（参考: ヘッドケア施術） */}
+          <div className="relative aspect-[3/2] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px]">
+            <Image
               src={siteImages.about}
-              className="rounded-none lg:min-h-full lg:aspect-auto lg:h-full"
+              alt="背中の施術を受けるお客様（イメージ）"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-center"
             />
+          </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-1">
-            <div className="border-b border-cream-200 p-8 sm:p-10 sm:border-r sm:border-b-0 lg:border-b lg:border-r-0">
+          <div className="flex flex-col">
+            <div className="border-b border-cream-200 p-8 sm:p-10">
               <p className="section-label">About</p>
               <h2 className="section-title">
                 凛は、
@@ -45,14 +49,14 @@ export function HeroIntro() {
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
                       <CheckIcon />
                     </span>
-                    <span className="text-[14px] leading-relaxed text-ink-soft lg:text-[13px]">
+                    <span className="text-[14px] leading-relaxed text-ink-soft sm:text-[15px]">
                       {point}
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
-            </div>
+          </div>
         </div>
       </Container>
     </section>

@@ -29,7 +29,7 @@ export function Hero() {
       <div className="relative flex min-h-[100dvh] flex-col justify-between px-5 pb-10 pt-28 sm:px-8 sm:pb-14 sm:pt-32 lg:px-12">
         <div className="mx-auto w-full max-w-6xl">
           {/* 店名 — ファーストビューで最も目立つ要素 */}
-          <div className="animate-fade-up opacity-0 [animation-fill-mode:forwards]">
+          <div>
             <p className="text-[11px] font-medium tracking-widest text-white/80 sm:text-xs">
               SHIBUYA · 完全予約制 · 女性専用
             </p>
@@ -51,7 +51,7 @@ export function Hero() {
         </div>
 
         <div className="mx-auto w-full max-w-6xl">
-          <div className="max-w-xl animate-fade-up opacity-0 [animation-delay:0.15s] [animation-fill-mode:forwards]">
+          <div className="max-w-xl">
             <h2 className="text-balance font-serif text-2xl font-medium leading-snug text-white sm:text-3xl lg:text-[2rem] [text-shadow:0_1px_16px_rgba(0,0,0,0.35)]">
               身体の重さを、
               <br />
